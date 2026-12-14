@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Issue #01: Local AI, Open-Source Indie Dev &amp; Hardware Radar — ByteBrief Digest Archive</title>
+  <meta name="description" content="Permanent archive edition of ByteBrief Digest Issue #01 (Local AI, Open-Source Indie Dev &amp; Hardware Radar). Eight original 3-bullet briefs with AI-assisted curation and direct upstream links." />
+  <link rel="canonical" href="https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html" />
+  <link rel="alternate" type="application/rss+xml" title="ByteBrief Digest — RSS 2.0 Feed" href="../rss.xml" />
+  <meta property="og:title" content="Issue #01: Local AI, Open-Source Indie Dev &amp; Hardware Radar — ByteBrief Digest Archive" />
+  <meta property="og:description" content="Permanent archive edition of ByteBrief Digest Issue #01 (Local AI, Open-Source Indie Dev &amp; Hardware Radar). Eight original 3-bullet briefs with AI-assisted curation and direct upstream links." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html" />
+  <style>
+:root {
+  --bg: #080c14;
+  --bg-glow: #111a2e;
+  --surface: #0f1624;
+  --surface-elevated: #141d30;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --ink: #f1f5f9;
+  --ink-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --rss: #f59e0b;
+  --rss-deep: #d97706;
+  --link: #38bdf8;
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", sans-serif;
+  background: radial-gradient(ellipse 90% 45% at 50% -10%, var(--bg-glow), var(--bg) 65%);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 20px 72px;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 30px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+}
+.brand:hover { text-decoration: none; opacity: 0.92; }
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #080c14;
+  font-weight: 900;
+  font-size: 0.9rem;
+}
+.brand-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+.nav-links a.nav-text { color: var(--ink-soft); font-weight: 500; }
+.nav-links a.nav-text:hover { color: var(--ink); text-decoration: none; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s ease, filter 0.12s ease, border-color 0.12s ease;
+  text-decoration: none;
+}
+.btn:hover { text-decoration: none; filter: brightness(1.08); }
+.btn-rss {
+  background: linear-gradient(135deg, var(--rss), var(--rss-deep));
+  color: #0b0f19;
+}
+.btn-secondary {
+  background: var(--surface-elevated);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--ink-soft);
+}
+.masthead {
+  background: linear-gradient(180deg, rgba(20, 29, 48, 0.92), rgba(15, 22, 36, 0.92));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 30px 28px;
+  margin-bottom: 24px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+.masthead h1 {
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  color: #f8fafc;
+}
+.masthead .subtitle {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  max-width: 720px;
+  margin-bottom: 18px;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 22px 0 18px;
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-pill {
+  background: var(--surface);
+  color: var(--ink-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-pill.active, .filter-pill:hover {
+  background: var(--surface-elevated);
+  border-color: #38bdf8;
+  color: #f8fafc;
+}
+.search-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 7px 12px;
+  color: var(--ink);
+  font-size: 0.84rem;
+  min-width: 220px;
+}
+.search-box:focus { outline: none; border-color: #38bdf8; }
+.brief-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.brief-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  transition: border-color 0.15s ease;
+}
+.brief-card:hover { border-color: var(--border-strong); }
+.brief-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.brief-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.brief-num {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: rgba(148, 163, 184, 0.1);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.cat-badge {
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.license-chip {
+  font-size: 0.73rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+.brief-card h2 {
+  font-size: 1.2rem;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  margin-bottom: 5px;
+  color: #f8fafc;
+}
+.brief-card h2 a { color: inherit; }
+.brief-card h2 a:hover { color: var(--link); text-decoration: none; }
+.brief-deck {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+.brief-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+.brief-bullets li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+}
+.brief-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+}
+.brief-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+.upstream-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: #38bdf8;
+}
+.permalink {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.76rem;
+}
+.toc-card, .archive-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+.toc-card h2, .archive-card h2 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px 18px;
+  list-style: none;
+}
+.toc-grid a {
+  display: flex;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+.toc-grid a:hover { color: var(--link); }
+.toc-num {
+  color: var(--muted);
+  font-family: ui-monospace, Consolas, monospace;
+}
+.breadcrumb {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 36px 20px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+}
+footer {
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.transparency-box {
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--ink-soft);
+}
+@media (max-width: 640px) {
+  .masthead { padding: 22px 18px; }
+  .brief-card { padding: 18px 16px; }
+  .search-box { width: 100%; }
+}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">B</span>
+        <span>ByteBrief</span>
+        <span class="brand-tag">Digest</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-text" href="../index.html">Latest Issue</a>
+        <a class="nav-text" href="issue-01.html">Issue #01 Archive</a>
+        <a class="btn btn-rss" href="../rss.xml"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg> Subscribe via RSS</a>
+      </nav>
+    </header>
+
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> / Archive / <strong>Issue #01</strong>
+    </div>
+
+    <section class="masthead">
+      <div class="eyebrow">Permanent Archive Edition &bull; Issue #01 &bull; December 14, 2026</div>
+      <h1>Local AI, Open-Source Indie Dev &amp; Hardware Radar</h1>
+      <p class="subtitle">Eight concise, zero-fluff 3-bullet briefs covering fast open-source developer tooling, public-domain game-dev freebies, and local-first AI inference on consumer hardware.</p>
+      <div class="meta-row">
+        <span>Permanent URL: <code>/issues/issue-01.html</code></span>
+        <span><strong>8</strong> Curated 3-Bullet Briefs</span>
+        <span>Published <time datetime="2026-12-14">December 14, 2026</time></span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-rss" href="../rss.xml"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg> Subscribe via RSS 2.0</a>
+        <a class="btn btn-secondary" href="../index.html">&larr; Back to Interactive Reader</a>
+      </div>
+    </section>
+
+    <section class="toc-card" aria-label="Issue Table of Contents">
+      <h2>In This Issue</h2>
+      <ol class="toc-grid">
+        <li><a href="#zed-gpu-accelerated-editor"><span class="toc-num">01</span><span>Zed — GPU-Accelerated Open-Source Code Editor</span></a></li>
+        <li><a href="#uv-rust-python-manager"><span class="toc-num">02</span><span>uv — Unified Rust Python Package &amp; Environment Manager</span></a></li>
+        <li><a href="#duckdb-embedded-analytics"><span class="toc-num">03</span><span>DuckDB — Embedded Columnar SQL Engine for Local Data</span></a></li>
+        <li><a href="#godot-engine-4-indie-stack"><span class="toc-num">04</span><span>Godot Engine 4 — MIT Open-Source 2D &amp; 3D Game Engine</span></a></li>
+        <li><a href="#kenney-cc0-game-asset-library"><span class="toc-num">05</span><span>Kenney CC0 Library — Public-Domain Sprites, 3D Kits &amp; UI Packs</span></a></li>
+        <li><a href="#llama-cpp-local-inference"><span class="toc-num">06</span><span>llama.cpp — Cross-Platform Local LLM Inference Engine</span></a></li>
+        <li><a href="#ollama-declarative-local-models"><span class="toc-num">07</span><span>Ollama — One-Command Local Model Runner &amp; Modelfiles</span></a></li>
+        <li><a href="#vulkan-compute-consumer-local-ai"><span class="toc-num">08</span><span>Vulkan Compute &amp; Consumer VRAM Bandwidth — Hardware Radar</span></a></li>
+      </ol>
+    </section>
+
+    <main class="brief-list">
+    <article class="brief-card" id="zed-gpu-accelerated-editor" data-category="dev-tools">
+      <div class="brief-top">
+        <div class="brief-badges">
+          <span class="brief-num">#01</span>
+          <span class="cat-badge" style="color:#38bdf8;background:rgba(56, 189, 248, 0.12);border-color:rgba(56, 189, 248, 0.32);">Open-Source Dev Tools</span>
+        </div>
+        <span class="license-chip">GPL / Apache-2.0</span>
+      </div>
+      <h2><a href="#zed-gpu-accelerated-editor">Zed — GPU-Accelerated Open-Source Code Editor</a></h2>
+      <p class="brief-deck">Rust-built native editor engineered for sub-frame input latency and collaborative buffers.</p>
+      <ul class="brief-bullets">
+        <li>Renders text buffers directly through a custom Rust GPU UI framework (GPUI), keeping typing and scrolling smooth even in large monorepos.</li>
+        <li>Ships built-in Language Server Protocol (LSP) diagnostics, Tree-sitter syntax trees, Vim modal bindings, and inline terminal splits without heavy extension stacks.</li>
+        <li>Maintains open-source native builds across macOS, Linux, and Windows with minimal idle memory overhead compared to Electron-based editors.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://zed.dev/" target="_blank" rel="noopener noreferrer">
+          Official Upstream: zed.dev &#8599;
+        </a>
+        <a class="permalink" href="#zed-gpu-accelerated-editor" title="Permanent link to this brief">#zed-gpu-accelerated-editor &middot; zed.dev</a>
+      </div>
+    </article>
+    <article class="brief-card" id="uv-rust-python-manager" data-category="dev-tools">
+      <div class="brief-top">
+        <div class="brief-badges">
+          <span class="brief-num">#02</span>
+          <span class="cat-badge" style="color:#38bdf8;background:rgba(56, 189, 248, 0.12);border-color:rgba(56, 189, 248, 0.32);">Open-Source Dev Tools</span>
+        </div>
+        <span class="license-chip">MIT / Apache-2.0</span>
+      </div>
+      <h2><a href="#uv-rust-python-manager">uv — Unified Rust Python Package &amp; Environment Manager</a></h2>
+      <p class="brief-deck">Single static binary replacing pip, venv, pip-tools, and Python version bootstrappers.</p>
+      <ul class="brief-bullets">
+        <li>Resolves dependencies and populates virtual environments orders of magnitude faster than legacy pure-Python installers using a global hardlink package cache.</li>
+        <li>Generates deterministic cross-platform uv.lock files and installs pinned Python interpreter versions on demand without external system managers.</li>
+        <li>Provides a drop-in uv pip interface so existing requirements.txt and pyproject.toml CI scripts adopt faster installs with near-zero refactoring.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://docs.astral.sh/uv/" target="_blank" rel="noopener noreferrer">
+          Official Upstream: docs.astral.sh/uv &#8599;
+        </a>
+        <a class="permalink" href="#uv-rust-python-manager" title="Permanent link to this brief">#uv-rust-python-manager &middot; docs.astral.sh</a>
+      </div>
+    </article>
+    <article class="brief-card" id="duckdb-embedded-analytics" data-category="dev-tools">
+      <div class="brief-top">
+        <div class="brief-badges">
+          <span class="brief-num">#03</span>
+          <span class="cat-badge" style="color:#38bdf8;background:rgba(56, 189, 248, 0.12);border-color:rgba(56, 189, 248, 0.32);">Open-Source Dev Tools</span>
+        </div>
+        <span class="license-chip">MIT License</span>
+      </div>
+      <h2><a href="#duckdb-embedded-analytics">DuckDB — Embedded Columnar SQL Engine for Local Data</a></h2>
+      <p class="brief-deck">In-process analytical SQL database built for fast Parquet, CSV, and JSON inspection.</p>
+      <ul class="brief-bullets">
+        <li>Runs vectorized columnar OLAP queries directly inside Python, Node, CLI shells, or browser WebAssembly with zero background server daemon to administer.</li>
+        <li>Queries local Parquet, NDJSON, and compressed CSV directories in place while automatically spilling intermediate buffers cleanly when datasets exceed RAM.</li>
+        <li>Pairs effortlessly with static site compilers, local benchmark suites, and indie analytics notebooks without cloud warehouse setup.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://duckdb.org/" target="_blank" rel="noopener noreferrer">
+          Official Upstream: duckdb.org &#8599;
+        </a>
+        <a class="permalink" href="#duckdb-embedded-analytics" title="Permanent link to this brief">#duckdb-embedded-analytics &middot; duckdb.org</a>
+      </div>
+    </article>
+    <article class="brief-card" id="godot-engine-4-indie-stack" data-category="gamedev-freebies">
+      <div class="brief-top">
+        <div class="brief-badges">
+          <span class="brief-num">#04</span>
+          <span class="cat-badge" style="color:#34d399;background:rgba(52, 211, 153, 0.12);border-color:rgba(52, 211, 153, 0.32);">Game-Dev Freebies</span>
+        </div>
+        <span class="license-chip">MIT • Free Forever</span>
+      </div>
+      <h2><a href="#godot-engine-4-indie-stack">Godot Engine 4 — MIT Open-Source 2D &amp; 3D Game Engine</a></h2>
+      <p class="brief-deck">Lightweight, royalty-free engine with Forward+, Mobile, and Compatibility renderers.</p>
+      <ul class="brief-bullets">
+        <li>Distributes as a compact portable executable with zero seat licensing, zero runtime royalties, and clean scene-tree architecture suited to solo and small-team builds.</li>
+        <li>Combines ergonomic GDScript iteration with optional C# scripting and native GDExtension C++/Rust bindings for performance-critical simulation loops.</li>
+        <li>Includes built-in tilemap terrain editors, visual shader graphs, audio bus routing, and one-click HTML5/desktop export templates.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://godotengine.org/" target="_blank" rel="noopener noreferrer">
+          Official Upstream: godotengine.org &#8599;
+        </a>
+        <a class="permalink" href="#godot-engine-4-indie-stack" title="Permanent link to this brief">#godot-engine-4-indie-stack &middot; godotengine.org</a>
+      </div>
+    </article>
+    <article class="brief-card" id="kenney-cc0-game-asset-library" data-category="gamedev-freebies">
+      <div class="brief-top">
+        <div class="brief-badges">
+          <span class="brief-num">#05</span>
+          <span class="cat-badge" style="color:#34d399;background:rgba(52, 211, 153, 0.12);border-color:rgba(52, 211, 153, 0.32);">Game-Dev Freebies</span>
+        </div>
+        <span class="license-chip">CC0 Public Domain</span>
+      </div>
+      <h2><a href="#kenney-cc0-game-asset-library">Kenney CC0 Library — Public-Domain Sprites, 3D Kits &amp; UI Packs</a></h2>
+      <p class="brief-deck">Thousands of cohesive, attribution-free game assets ready for rapid prototyping and shipped titles.</p>
+      <ul class="brief-bullets">
+        <li>Offers modular 2D tilesets, low-poly 3D dungeon and racing kits, crisp vector UI widgets, and clean interface sound effects under Creative Commons Zero (CC0).</li>
+        <li>Uses consistent art direction and clean grid alignment across packs so indie developers can combine multiple freebies without jarring visual mismatches.</li>
+        <li>Provides clean PNG, SVG, GLTF, and WAV source files ready to drop straight into Godot, Unity, Unreal, or custom WebGL prototypes.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://kenney.nl/assets" target="_blank" rel="noopener noreferrer">
+          Official Upstream: kenney.nl/assets &#8599;
+        </a>
+        <a class="permalink" href="#kenney-cc0-game-asset-library" title="Permanent link to this brief">#kenney-cc0-game-asset-library &middot; kenney.nl</a>
+      </div>
+    </article>
+    <article class="brief-card" id="llama-cpp-local-inference" data-category="local-ai-hardware">
+      <div class="brief-top">
+        <div class="brief-badges">
+          <span class="brief-num">#06</span>
+          <span class="cat-badge" style="color:#a78bfa;background:rgba(167, 139, 250, 0.12);border-color:rgba(167, 139, 250, 0.32);">Local AI &amp; Hardware</span>
+        </div>
+        <span class="license-chip">MIT License</span>
+      </div>
+      <h2><a href="#llama-cpp-local-inference">llama.cpp — Cross-Platform Local LLM Inference Engine</a></h2>
+      <p class="brief-deck">Lean C/C++ runtime powering quantized GGUF models across consumer GPUs and CPUs.</p>
+      <ul class="brief-bullets">
+        <li>Executes 4-bit to 8-bit quantized GGUF models locally across CUDA, Vulkan, Metal, ROCm, and AVX/NEON CPU backends without heavyweight Python runtime stacks.</li>
+        <li>Ships a lightweight OpenAI-compatible llama-server featuring KV-cache quantization, speculative decoding, and strict JSON grammar sampling for structured outputs.</li>
+        <li>Gives developers deterministic offline summarization, code completion, and local benchmark harnesses while keeping private files completely on-machine.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">
+          Official Upstream: github.com/ggml-org/llama.cpp &#8599;
+        </a>
+        <a class="permalink" href="#llama-cpp-local-inference" title="Permanent link to this brief">#llama-cpp-local-inference &middot; github.com</a>
+      </div>
+    </article>
+    <article class="brief-card" id="ollama-declarative-local-models" data-category="local-ai-hardware">
+      <div class="brief-top">
+        <div class="brief-badges">
+          <span class="brief-num">#07</span>
+          <span class="cat-badge" style="color:#a78bfa;background:rgba(167, 139, 250, 0.12);border-color:rgba(167, 139, 250, 0.32);">Local AI &amp; Hardware</span>
+        </div>
+        <span class="license-chip">MIT License</span>
+      </div>
+      <h2><a href="#ollama-declarative-local-models">Ollama — One-Command Local Model Runner &amp; Modelfiles</a></h2>
+      <p class="brief-deck">Streamlined local model packaging, VRAM lifecycle management, and local REST API.</p>
+      <ul class="brief-bullets">
+        <li>Simplifies pulling, verifying, and running quantized open-weight models locally with automatic GPU layer offloading and idle VRAM unloading.</li>
+        <li>Supports declarative Modelfiles so teams can version-control system prompts, context window sizes, and sampling parameters alongside project repositories.</li>
+        <li>Integrates directly with local editors, terminal helpers, and privacy-first web clients on 8 GB to 24 GB consumer graphics cards.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://ollama.com/" target="_blank" rel="noopener noreferrer">
+          Official Upstream: ollama.com &#8599;
+        </a>
+        <a class="permalink" href="#ollama-declarative-local-models" title="Permanent link to this brief">#ollama-declarative-local-models &middot; ollama.com</a>
+      </div>
+    </article>
+    <article class="brief-card" id="vulkan-compute-consumer-local-ai" data-category="local-ai-hardware">
+      <div class="brief-top">
+        <div class="brief-badges">
+          <span class="brief-num">#08</span>
+          <span class="cat-badge" style="color:#a78bfa;background:rgba(167, 139, 250, 0.12);border-color:rgba(167, 139, 250, 0.32);">Local AI &amp; Hardware</span>
+        </div>
+        <span class="license-chip">Open Standard</span>
+      </div>
+      <h2><a href="#vulkan-compute-consumer-local-ai">Vulkan Compute &amp; Consumer VRAM Bandwidth — Hardware Radar</a></h2>
+      <p class="brief-deck">Cross-vendor GPU compute portability and why memory bandwidth governs local token speed.</p>
+      <ul class="brief-bullets">
+        <li>Mature Vulkan compute shaders in modern inference engines unlock portable local acceleration across NVIDIA, AMD Radeon, Intel Arc, and unified-memory APUs.</li>
+        <li>For single-stream local token generation, memory bandwidth (GB/s) and VRAM capacity remain the primary real-world bottlenecks over peak FP16 tensor FLOPS.</li>
+        <li>Pairing Q4_K_M or Q5_K_M quantization with deliberate context-window caps keeps consumer rigs responsive, cool, and well inside 12–16 GB VRAM budgets.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://www.khronos.org/vulkan/" target="_blank" rel="noopener noreferrer">
+          Official Upstream: khronos.org/vulkan &#8599;
+        </a>
+        <a class="permalink" href="#vulkan-compute-consumer-local-ai" title="Permanent link to this brief">#vulkan-compute-consumer-local-ai &middot; www.khronos.org</a>
+      </div>
+    </article>
+    </main>
+
+    <footer>
+      <div class="transparency-box">
+        <strong>AI-Assisted Curation &amp; Editorial Transparency Notice:</strong>
+        ByteBrief Digest is compiled through an AI-assisted static site and RSS 2.0 curation workflow.
+        Every 3-bullet brief is newly written original commentary that links directly to the official
+        upstream project website &mdash; zero article scraping and zero third-party republishing.
+      </div>
+      <p>
+        <strong>ByteBrief Digest</strong> &middot; Pure static HTML &amp; RSS 2.0 &middot; Zero tracking scripts &middot;
+        <a href="../rss.xml">RSS 2.0 Feed</a> &middot;
+        <a href="issue-01.html">Permanent Archive (Issue #01)</a>
+      </p>
+    </footer>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ByteBrief Digest — Local AI, Open-Source Indie Dev &amp; Hardware Radar</title>
+    <link>https://obsidiangrid.github.io/bytebrief-digest/</link>
+    <atom:link href="https://obsidiangrid.github.io/bytebrief-digest/rss.xml" rel="self" type="application/rss+xml" />
+    <description>ByteBrief Digest delivers concise, original 3-bullet briefs across Open-Source Dev Tools, Game-Dev Freebies, and Local AI &amp; Hardware with direct links to official upstream projects. Transparently compiled with an AI-assisted editorial curation workflow.</description>
+    <language>en-us</language>
+    <pubDate>Mon, 14 Dec 2026 21:57:07 +0000</pubDate>
+    <lastBuildDate>Mon, 14 Dec 2026 21:57:07 +0000</lastBuildDate>
+    <generator>ByteBrief Digest Static RSS 2.0 Compiler (AI-Assisted Curation)</generator>
+    <ttl>1440</ttl>
+    <item>
+      <title>[Issue #01] Zed — GPU-Accelerated Open-Source Code Editor</title>
+      <link>https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#zed-gpu-accelerated-editor</link>
+      <guid isPermaLink="true">https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#zed-gpu-accelerated-editor</guid>
+      <pubDate>Mon, 14 Dec 2026 21:57:07 +0000</pubDate>
+      <category>Open-Source Dev Tools</category>
+      <description><![CDATA[<p><strong>Rust-built native editor engineered for sub-frame input latency and collaborative buffers.</strong> (GPL / Apache-2.0)</p><ul><li>Renders text buffers directly through a custom Rust GPU UI framework (GPUI), keeping typing and scrolling smooth even in large monorepos.</li><li>Ships built-in Language Server Protocol (LSP) diagnostics, Tree-sitter syntax trees, Vim modal bindings, and inline terminal splits without heavy extension stacks.</li><li>Maintains open-source native builds across macOS, Linux, and Windows with minimal idle memory overhead compared to Electron-based editors.</li></ul><p>Official upstream: <a href="https://zed.dev/">zed.dev</a></p><p><em>Compiled via AI-assisted editorial curation for ByteBrief Digest Issue #01.</em></p>]]></description>
+    </item>
+    <item>
+      <title>[Issue #01] uv — Unified Rust Python Package &amp; Environment Manager</title>
+      <link>https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#uv-rust-python-manager</link>
+      <guid isPermaLink="true">https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#uv-rust-python-manager</guid>
+      <pubDate>Mon, 14 Dec 2026 21:56:07 +0000</pubDate>
+      <category>Open-Source Dev Tools</category>
+      <description><![CDATA[<p><strong>Single static binary replacing pip, venv, pip-tools, and Python version bootstrappers.</strong> (MIT / Apache-2.0)</p><ul><li>Resolves dependencies and populates virtual environments orders of magnitude faster than legacy pure-Python installers using a global hardlink package cache.</li><li>Generates deterministic cross-platform uv.lock files and installs pinned Python interpreter versions on demand without external system managers.</li><li>Provides a drop-in uv pip interface so existing requirements.txt and pyproject.toml CI scripts adopt faster installs with near-zero refactoring.</li></ul><p>Official upstream: <a href="https://docs.astral.sh/uv/">docs.astral.sh/uv</a></p><p><em>Compiled via AI-assisted editorial curation for ByteBrief Digest Issue #01.</em></p>]]></description>
+    </item>
+    <item>
+      <title>[Issue #01] DuckDB — Embedded Columnar SQL Engine for Local Data</title>
+      <link>https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#duckdb-embedded-analytics</link>
+      <guid isPermaLink="true">https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#duckdb-embedded-analytics</guid>
+      <pubDate>Mon, 14 Dec 2026 21:55:07 +0000</pubDate>
+      <category>Open-Source Dev Tools</category>
+      <description><![CDATA[<p><strong>In-process analytical SQL database built for fast Parquet, CSV, and JSON inspection.</strong> (MIT License)</p><ul><li>Runs vectorized columnar OLAP queries directly inside Python, Node, CLI shells, or browser WebAssembly with zero background server daemon to administer.</li><li>Queries local Parquet, NDJSON, and compressed CSV directories in place while automatically spilling intermediate buffers cleanly when datasets exceed RAM.</li><li>Pairs effortlessly with static site compilers, local benchmark suites, and indie analytics notebooks without cloud warehouse setup.</li></ul><p>Official upstream: <a href="https://duckdb.org/">duckdb.org</a></p><p><em>Compiled via AI-assisted editorial curation for ByteBrief Digest Issue #01.</em></p>]]></description>
+    </item>
+    <item>
+      <title>[Issue #01] Godot Engine 4 — MIT Open-Source 2D &amp; 3D Game Engine</title>
+      <link>https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#godot-engine-4-indie-stack</link>
+      <guid isPermaLink="true">https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#godot-engine-4-indie-stack</guid>
+      <pubDate>Mon, 14 Dec 2026 21:54:07 +0000</pubDate>
+      <category>Game-Dev Freebies</category>
+      <description><![CDATA[<p><strong>Lightweight, royalty-free engine with Forward+, Mobile, and Compatibility renderers.</strong> (MIT • Free Forever)</p><ul><li>Distributes as a compact portable executable with zero seat licensing, zero runtime royalties, and clean scene-tree architecture suited to solo and small-team builds.</li><li>Combines ergonomic GDScript iteration with optional C# scripting and native GDExtension C++/Rust bindings for performance-critical simulation loops.</li><li>Includes built-in tilemap terrain editors, visual shader graphs, audio bus routing, and one-click HTML5/desktop export templates.</li></ul><p>Official upstream: <a href="https://godotengine.org/">godotengine.org</a></p><p><em>Compiled via AI-assisted editorial curation for ByteBrief Digest Issue #01.</em></p>]]></description>
+    </item>
+    <item>
+      <title>[Issue #01] Kenney CC0 Library — Public-Domain Sprites, 3D Kits &amp; UI Packs</title>
+      <link>https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#kenney-cc0-game-asset-library</link>
+      <guid isPermaLink="true">https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#kenney-cc0-game-asset-library</guid>
+      <pubDate>Mon, 14 Dec 2026 21:53:07 +0000</pubDate>
+      <category>Game-Dev Freebies</category>
+      <description><![CDATA[<p><strong>Thousands of cohesive, attribution-free game assets ready for rapid prototyping and shipped titles.</strong> (CC0 Public Domain)</p><ul><li>Offers modular 2D tilesets, low-poly 3D dungeon and racing kits, crisp vector UI widgets, and clean interface sound effects under Creative Commons Zero (CC0).</li><li>Uses consistent art direction and clean grid alignment across packs so indie developers can combine multiple freebies without jarring visual mismatches.</li><li>Provides clean PNG, SVG, GLTF, and WAV source files ready to drop straight into Godot, Unity, Unreal, or custom WebGL prototypes.</li></ul><p>Official upstream: <a href="https://kenney.nl/assets">kenney.nl/assets</a></p><p><em>Compiled via AI-assisted editorial curation for ByteBrief Digest Issue #01.</em></p>]]></description>
+    </item>
+    <item>
+      <title>[Issue #01] llama.cpp — Cross-Platform Local LLM Inference Engine</title>
+      <link>https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#llama-cpp-local-inference</link>
+      <guid isPermaLink="true">https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#llama-cpp-local-inference</guid>
+      <pubDate>Mon, 14 Dec 2026 21:52:07 +0000</pubDate>
+      <category>Local AI &amp; Hardware</category>
+      <description><![CDATA[<p><strong>Lean C/C++ runtime powering quantized GGUF models across consumer GPUs and CPUs.</strong> (MIT License)</p><ul><li>Executes 4-bit to 8-bit quantized GGUF models locally across CUDA, Vulkan, Metal, ROCm, and AVX/NEON CPU backends without heavyweight Python runtime stacks.</li><li>Ships a lightweight OpenAI-compatible llama-server featuring KV-cache quantization, speculative decoding, and strict JSON grammar sampling for structured outputs.</li><li>Gives developers deterministic offline summarization, code completion, and local benchmark harnesses while keeping private files completely on-machine.</li></ul><p>Official upstream: <a href="https://github.com/ggml-org/llama.cpp">github.com/ggml-org/llama.cpp</a></p><p><em>Compiled via AI-assisted editorial curation for ByteBrief Digest Issue #01.</em></p>]]></description>
+    </item>
+    <item>
+      <title>[Issue #01] Ollama — One-Command Local Model Runner &amp; Modelfiles</title>
+      <link>https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#ollama-declarative-local-models</link>
+      <guid isPermaLink="true">https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#ollama-declarative-local-models</guid>
+      <pubDate>Mon, 14 Dec 2026 21:51:07 +0000</pubDate>
+      <category>Local AI &amp; Hardware</category>
+      <description><![CDATA[<p><strong>Streamlined local model packaging, VRAM lifecycle management, and local REST API.</strong> (MIT License)</p><ul><li>Simplifies pulling, verifying, and running quantized open-weight models locally with automatic GPU layer offloading and idle VRAM unloading.</li><li>Supports declarative Modelfiles so teams can version-control system prompts, context window sizes, and sampling parameters alongside project repositories.</li><li>Integrates directly with local editors, terminal helpers, and privacy-first web clients on 8 GB to 24 GB consumer graphics cards.</li></ul><p>Official upstream: <a href="https://ollama.com/">ollama.com</a></p><p><em>Compiled via AI-assisted editorial curation for ByteBrief Digest Issue #01.</em></p>]]></description>
+    </item>
+    <item>
+      <title>[Issue #01] Vulkan Compute &amp; Consumer VRAM Bandwidth — Hardware Radar</title>
+      <link>https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#vulkan-compute-consumer-local-ai</link>
+      <guid isPermaLink="true">https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html#vulkan-compute-consumer-local-ai</guid>
+      <pubDate>Mon, 14 Dec 2026 21:50:07 +0000</pubDate>
+      <category>Local AI &amp; Hardware</category>
+      <description><![CDATA[<p><strong>Cross-vendor GPU compute portability and why memory bandwidth governs local token speed.</strong> (Open Standard)</p><ul><li>Mature Vulkan compute shaders in modern inference engines unlock portable local acceleration across NVIDIA, AMD Radeon, Intel Arc, and unified-memory APUs.</li><li>For single-stream local token generation, memory bandwidth (GB/s) and VRAM capacity remain the primary real-world bottlenecks over peak FP16 tensor FLOPS.</li><li>Pairing Q4_K_M or Q5_K_M quantization with deliberate context-window caps keeps consumer rigs responsive, cool, and well inside 12–16 GB VRAM budgets.</li></ul><p>Official upstream: <a href="https://www.khronos.org/vulkan/">khronos.org/vulkan</a></p><p><em>Compiled via AI-assisted editorial curation for ByteBrief Digest Issue #01.</em></p>]]></description>
+    </item>
+  </channel>
+</rss>
