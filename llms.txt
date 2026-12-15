@@ -1,0 +1,7 @@
+# ByteBrief Digest (ObsidianGrid)
+> Concise 3-bullet editorial briefs covering open-source developer releases, public-domain game-dev freebies, and local-first AI hardware — with native RSS 2.0 syndication.
+
+## Issues & Feeds
+- [ByteBrief Digest Home](https://obsidiangrid.github.io/bytebrief-digest/): Reader portal for latest curated briefs.
+- [Issue #01 — Local AI, Open-Source Indie Dev & Hardware Radar](https://obsidiangrid.github.io/bytebrief-digest/issues/issue-01.html): 8 concise 3-bullet technical briefs.
+- [RSS 2.0 XML Feed](https://obsidiangrid.github.io/bytebrief-digest/rss.xml): Standards-compliant RSS 2.0 feed for readers and aggregators.
