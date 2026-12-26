@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Issue #02: Local Multimodal Models, Open-Source Graphics &amp; Zero-Backend Web Tooling — ByteBrief Digest Archive</title>
+  <meta name="description" content="Permanent archive edition of ByteBrief Digest Issue #02 (Local Multimodal Models, Open-Source Graphics &amp; Zero-Backend Web Tooling). Eight original 3-bullet briefs with direct upstream links." />
+  <link rel="canonical" href="https://obsidiangrid.github.io/bytebrief-digest/issues/issue-02.html" />
+  <link rel="alternate" type="application/rss+xml" title="ByteBrief Digest — RSS 2.0 Feed" href="../rss.xml" />
+  <meta property="og:title" content="Issue #02: Local Multimodal Models, Open-Source Graphics &amp; Zero-Backend Web Tooling — ByteBrief Digest Archive" />
+  <meta property="og:description" content="Permanent archive edition of ByteBrief Digest Issue #02 (Local Multimodal Models, Open-Source Graphics &amp; Zero-Backend Web Tooling). Eight original 3-bullet briefs with direct upstream links." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://obsidiangrid.github.io/bytebrief-digest/issues/issue-02.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Issue #02: Local Multimodal Models, Open-Source Graphics & Zero-Backend Web Tooling \u2014 ByteBrief Digest Archive", "url": "https://obsidiangrid.github.io/bytebrief-digest/issues/issue-02.html", "description": "Permanent archive edition of ByteBrief Digest Issue #02 (Local Multimodal Models, Open-Source Graphics & Zero-Backend Web Tooling). Eight original 3-bullet briefs with direct upstream links."}</script>
+  <style>
+:root {
+  --bg: #080c14;
+  --surface: #0f1624;
+  --surface-elevated: #141d30;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --ink: #f1f5f9;
+  --ink-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --rss: #f59e0b;
+  --rss-hover: #d97706;
+  --link: #38bdf8;
+  --radius: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--link); outline-offset: 2px;
+}
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 20px 68px;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 26px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+.brand:hover { text-decoration: none; opacity: 0.92; }
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #0284c7;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.86rem;
+}
+.brand span.sub { color: var(--muted); font-weight: 500; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+.nav-links a.nav-text { color: var(--ink-soft); font-weight: 500; }
+.nav-links a.nav-text:hover { color: var(--ink); text-decoration: none; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 8px;
+  padding: 8px 14px;
+  min-height: 38px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.12s ease, border-color 0.12s ease;
+  text-decoration: none;
+}
+.btn:hover { text-decoration: none; }
+.btn-rss {
+  background: var(--rss);
+  color: #0b0f19;
+}
+.btn-rss:hover { background: var(--rss-hover); }
+.btn-secondary {
+  background: var(--surface-elevated);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+.btn-secondary:hover { border-color: var(--link); }
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--ink-soft);
+}
+.btn-ghost:hover { border-color: var(--border-strong); color: var(--ink); }
+.masthead {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 26px;
+  margin-bottom: 22px;
+}
+.masthead h1 {
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+  color: #f8fafc;
+}
+.masthead .subtitle {
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  max-width: 700px;
+  margin-bottom: 14px;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0 16px;
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-pill {
+  background: var(--surface);
+  color: var(--ink-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.filter-pill.active, .filter-pill:hover {
+  background: var(--surface-elevated);
+  border-color: var(--link);
+  color: #f8fafc;
+}
+.search-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.86rem;
+  min-width: 220px;
+}
+.search-box:focus { outline: none; border-color: var(--link); }
+.brief-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.brief-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  transition: border-color 0.14s ease;
+}
+.brief-card:hover { border-color: var(--border-strong); }
+.brief-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.cat-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.license-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.brief-card h2 {
+  font-size: 1.15rem;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  margin-bottom: 4px;
+  color: #f8fafc;
+}
+.brief-card h2 a { color: inherit; }
+.brief-card h2 a:hover { color: var(--link); text-decoration: none; }
+.brief-deck {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+.brief-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.brief-bullets li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.brief-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--link);
+}
+.brief-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+.upstream-link {
+  font-weight: 600;
+  color: var(--link);
+}
+.permalink {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.toc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+.toc-card h2 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin-bottom: 10px;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px 18px;
+  list-style: none;
+}
+.toc-grid a {
+  display: flex;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+.toc-grid a:hover { color: var(--link); }
+.toc-num {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.breadcrumb {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 36px 20px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.empty-state button { margin-top: 12px; }
+footer {
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+@media (max-width: 640px) {
+  .masthead { padding: 20px 18px; }
+  .brief-card { padding: 18px 16px; }
+  .search-box { width: 100%; }
+}
+  </style>
+<link rel="icon" type="image/png" href="../favicon.png" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">B</span>
+        <span>ByteBrief <span class="sub">Digest</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-text" href="../index.html">Latest Issue</a>
+        <a class="nav-text" href="issue-02.html">Archive</a>
+        <a class="nav-text" href="../rss.xml">RSS Feed</a>
+      </nav>
+    </header>
+
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> / Archive / <strong>Issue #02</strong>
+    </div>
+
+    <section class="masthead">
+      <h1>Local Multimodal Models, Open-Source Graphics &amp; Zero-Backend Web Tooling</h1>
+      <p class="subtitle">Eight concise 3-bullet briefs covering procedural PBR &amp; vector graphics, lightweight edge databases, and fast local transcription and multimodal workflows.</p>
+      <div class="meta-row">
+        <span>Issue #02</span>
+        <time datetime="2026-12-25">December 26, 2026</time>
+        <span>8 briefs</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-rss" href="../rss.xml"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg> Subscribe via RSS 2.0</a>
+        <a class="btn btn-secondary" href="../index.html">&larr; Back to Reader</a>
+      </div>
+    </section>
+
+    <section class="toc-card" aria-label="Issue Table of Contents">
+      <h2>In This Issue</h2>
+      <ol class="toc-grid">
+        <li><a href="#material-maker-procedural-pbr"><span class="toc-num">1.</span><span>Material Maker — Node-Based Procedural PBR Texture Authoring</span></a></li>
+        <li><a href="#graphite-procedural-vector-editor"><span class="toc-num">2.</span><span>Graphite — Procedural 2D Vector &amp; Raster Node Editor</span></a></li>
+        <li><a href="#raylib-zero-dependency-c-engine"><span class="toc-num">3.</span><span>raylib — Zero-Dependency 2D &amp; 3D Game Programming Library</span></a></li>
+        <li><a href="#turso-libsql-embedded-replicas"><span class="toc-num">4.</span><span>libSQL / Turso — Open-Source SQLite with Embedded Replicas</span></a></li>
+        <li><a href="#quarto-reproducible-publishing"><span class="toc-num">5.</span><span>Quarto — Open-Source Technical &amp; Scientific Publishing CLI</span></a></li>
+        <li><a href="#vite-static-zero-backend-builds"><span class="toc-num">6.</span><span>Vite — Fast Static Frontend Bundler &amp; Dev Server</span></a></li>
+        <li><a href="#faster-whisper-ctranslate2-stt"><span class="toc-num">7.</span><span>faster-whisper — 4× Faster Local Speech-to-Text Engine</span></a></li>
+        <li><a href="#jan-offline-local-llm-desktop"><span class="toc-num">8.</span><span>Jan — Private Offline Desktop LLM Client &amp; Local Server</span></a></li>
+      </ol>
+    </section>
+
+    <main class="brief-list">
+    <article class="brief-card" id="material-maker-procedural-pbr" data-category="gamedev-freebies">
+      <div class="brief-top">
+        <span class="cat-label" style="color:#34d399;">Game-Dev Freebies</span>
+        <span class="license-label">MIT • Free Forever</span>
+      </div>
+      <h2><a href="#material-maker-procedural-pbr">Material Maker — Node-Based Procedural PBR Texture Authoring</a></h2>
+      <p class="brief-deck">MIT-licensed texture generator built on Godot Engine exporting seamless game maps.</p>
+      <ul class="brief-bullets">
+        <li>Creates tileable Albedo, Normal, Roughness, and Ambient Occlusion maps using a visual node graph with real-time 3D preview.</li>
+        <li>Exports directly to Godot, Unity, Unreal Engine, and Blender material formats with zero recurring seat licenses.</li>
+        <li>Includes a growing community library of procedural stone, metal, wood, and sci-fi panel presets.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://www.materialmaker.org/" target="_blank" rel="noopener noreferrer">Official upstream: materialmaker.org &#8599;</a>
+        <a class="permalink" href="#material-maker-procedural-pbr">Permalink</a>
+      </div>
+    </article>
+    <article class="brief-card" id="graphite-procedural-vector-editor" data-category="gamedev-freebies">
+      <div class="brief-top">
+        <span class="cat-label" style="color:#34d399;">Game-Dev Freebies</span>
+        <span class="license-label">Apache-2.0</span>
+      </div>
+      <h2><a href="#graphite-procedural-vector-editor">Graphite — Procedural 2D Vector &amp; Raster Node Editor</a></h2>
+      <p class="brief-deck">Rust-powered graphics suite blending traditional vector tools with non-destructive node graphs.</p>
+      <ul class="brief-bullets">
+        <li>Compiles to WebAssembly so creators can run full procedural illustration graphs locally in any modern browser.</li>
+        <li>Keeps every boolean, gradient, and deformation editable inside an inspectable layer-and-node history.</li>
+        <li>Outputs crisp resolution-independent SVG artwork ideal for UI icons, game sprites, and print graphics.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://graphite.rs/" target="_blank" rel="noopener noreferrer">Official upstream: graphite.rs &#8599;</a>
+        <a class="permalink" href="#graphite-procedural-vector-editor">Permalink</a>
+      </div>
+    </article>
+    <article class="brief-card" id="raylib-zero-dependency-c-engine" data-category="gamedev-freebies">
+      <div class="brief-top">
+        <span class="cat-label" style="color:#34d399;">Game-Dev Freebies</span>
+        <span class="license-label">zlib • Permissive</span>
+      </div>
+      <h2><a href="#raylib-zero-dependency-c-engine">raylib — Zero-Dependency 2D &amp; 3D Game Programming Library</a></h2>
+      <p class="brief-deck">Clean, hackable C library with official bindings across Rust, Python, Go, Zig, and C#.</p>
+      <ul class="brief-bullets">
+        <li>Compiles tiny native desktop and WebAssembly binaries with no heavy editor overhead or runtime royalties.</li>
+        <li>Ships built-in loaders for fonts, textures, 3D models, shaders, and audio streaming right out of the box.</li>
+        <li>Favored for rapid prototyping, custom tools, and deterministic game-jam builds.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://www.raylib.com/" target="_blank" rel="noopener noreferrer">Official upstream: raylib.com &#8599;</a>
+        <a class="permalink" href="#raylib-zero-dependency-c-engine">Permalink</a>
+      </div>
+    </article>
+    <article class="brief-card" id="turso-libsql-embedded-replicas" data-category="dev-tools">
+      <div class="brief-top">
+        <span class="cat-label" style="color:#38bdf8;">Open-Source Dev Tools</span>
+        <span class="license-label">MIT (libSQL)</span>
+      </div>
+      <h2><a href="#turso-libsql-embedded-replicas">libSQL / Turso — Open-Source SQLite with Embedded Replicas</a></h2>
+      <p class="brief-deck">Modern SQLite fork supporting local-first files, HTTP access, and fast edge syncing.</p>
+      <ul class="brief-bullets">
+        <li>Preserves full SQLite query compatibility while adding native replication and encryption-at-rest options.</li>
+        <li>Lets static apps and local CLI tools read from a microsecond local replica without cold-start network latency.</li>
+        <li>Provides straightforward backup and schema migration paths for solo developers.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://turso.tech/" target="_blank" rel="noopener noreferrer">Official upstream: turso.tech &#8599;</a>
+        <a class="permalink" href="#turso-libsql-embedded-replicas">Permalink</a>
+      </div>
+    </article>
+    <article class="brief-card" id="quarto-reproducible-publishing" data-category="dev-tools">
+      <div class="brief-top">
+        <span class="cat-label" style="color:#38bdf8;">Open-Source Dev Tools</span>
+        <span class="license-label">MIT License</span>
+      </div>
+      <h2><a href="#quarto-reproducible-publishing">Quarto — Open-Source Technical &amp; Scientific Publishing CLI</a></h2>
+      <p class="brief-deck">Compiles plain Markdown and notebooks into HTML sites, PDF books, and slide decks.</p>
+      <ul class="brief-bullets">
+        <li>Turns version-controlled `.qmd` files into static documentation portals, technical whitepapers, and Typst/LaTeX PDFs.</li>
+        <li>Executes embedded Python, R, or Observable JS blocks at build time so charts and tables never go stale.</li>
+        <li>Integrates cleanly with GitHub Pages and Cloudflare Pages at zero hosting cost.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://quarto.org/" target="_blank" rel="noopener noreferrer">Official upstream: quarto.org &#8599;</a>
+        <a class="permalink" href="#quarto-reproducible-publishing">Permalink</a>
+      </div>
+    </article>
+    <article class="brief-card" id="vite-static-zero-backend-builds" data-category="dev-tools">
+      <div class="brief-top">
+        <span class="cat-label" style="color:#38bdf8;">Open-Source Dev Tools</span>
+        <span class="license-label">MIT License</span>
+      </div>
+      <h2><a href="#vite-static-zero-backend-builds">Vite — Fast Static Frontend Bundler &amp; Dev Server</a></h2>
+      <p class="brief-deck">Native ES-module dev server paired with optimized Rollup production builds.</p>
+      <ul class="brief-bullets">
+        <li>Starts local dev servers in milliseconds regardless of project size by serving modules directly over ESM.</li>
+        <li>Bundles React, TypeScript, Svelte, and vanilla apps into lean, cache-friendly static assets for CDN deployment.</li>
+        <li>Powers offline-first PWAs and single-page browser tools with zero backend dependencies.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://vite.dev/" target="_blank" rel="noopener noreferrer">Official upstream: vite.dev &#8599;</a>
+        <a class="permalink" href="#vite-static-zero-backend-builds">Permalink</a>
+      </div>
+    </article>
+    <article class="brief-card" id="faster-whisper-ctranslate2-stt" data-category="local-ai-hardware">
+      <div class="brief-top">
+        <span class="cat-label" style="color:#a78bfa;">Local AI &amp; Hardware</span>
+        <span class="license-label">MIT License</span>
+      </div>
+      <h2><a href="#faster-whisper-ctranslate2-stt">faster-whisper — 4× Faster Local Speech-to-Text Engine</a></h2>
+      <p class="brief-deck">CTranslate2-accelerated Whisper inference cutting VRAM and runtime on consumer GPUs.</p>
+      <ul class="brief-bullets">
+        <li>Delivers identical transcription accuracy to reference Whisper checkpoints while using dramatically less GPU memory.</li>
+        <li>Supports INT8/FP16 quantization and built-in Voice Activity Detection (VAD) for long podcasts and tutorials.</li>
+        <li>Exports word-level timestamps ideal for automated SRT/VTT captioning pipelines.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://github.com/SYSTRAN/faster-whisper" target="_blank" rel="noopener noreferrer">Official upstream: github.com/SYSTRAN/faster-whisper &#8599;</a>
+        <a class="permalink" href="#faster-whisper-ctranslate2-stt">Permalink</a>
+      </div>
+    </article>
+    <article class="brief-card" id="jan-offline-local-llm-desktop" data-category="local-ai-hardware">
+      <div class="brief-top">
+        <span class="cat-label" style="color:#a78bfa;">Local AI &amp; Hardware</span>
+        <span class="license-label">AGPL-3.0</span>
+      </div>
+      <h2><a href="#jan-offline-local-llm-desktop">Jan — Private Offline Desktop LLM Client &amp; Local Server</a></h2>
+      <p class="brief-deck">Cross-platform desktop chat interface exposing a local OpenAI-compatible REST endpoint.</p>
+      <ul class="brief-bullets">
+        <li>Runs quantized GGUF open-weights models 100% offline with clean conversation storage in local plain files.</li>
+        <li>Exposes a localhost API server so local scripts, editors, and RAG notebooks can swap models seamlessly.</li>
+        <li>Works across Windows, macOS, and Linux with GPU offload detection.</li>
+      </ul>
+      <div class="brief-footer">
+        <a class="upstream-link" href="https://jan.ai/" target="_blank" rel="noopener noreferrer">Official upstream: jan.ai &#8599;</a>
+        <a class="permalink" href="#jan-offline-local-llm-desktop">Permalink</a>
+      </div>
+    </article>
+    </main>
+
+    <footer>
+      <p>Original 3-bullet summaries linking directly to official upstream projects.</p>
+      <p>ByteBrief Digest &middot; <a href="../rss.xml">RSS 2.0 Feed</a> &middot; <a href="issue-02.html">Latest Issue Archive</a> &middot; <a href="https://obsidiangrid-studio.pages.dev/" target="_blank" rel="noopener">Studio Home</a></p>
+    </footer>
+  </div>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a01f6352901845c3976cc70fcfdac0d3"}'></script>
+</body>
+</html>
